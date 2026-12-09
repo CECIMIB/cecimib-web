@@ -1837,14 +1837,54 @@
   },
   "david": {
     "counts": {
-      "journal-article": 24,
-      "conference-poster": 33,
+      "journal-article": 22,
+      "conference-poster": 34,
       "conference-paper": 0,
-      "conference-presentation": 15,
+      "conference-presentation": 17,
       "lecture-speech": 0,
       "book-chapter": 1
     },
     "works": [
+      {
+        "title": "A meta-science framework to strengthen implementation science in LMICs: linking research agendas, health priorities, and policy action",
+        "date": "2026/11",
+        "journal": "Frontiers in Research Metrics and Analytics",
+        "type": "journal-article",
+        "url": "http://dx.doi.org/10.3389/frma.2026.1809959",
+        "putCode": 236025084
+      },
+      {
+        "title": "Cross-sectional analysis of 779 SNPs on the role of Colombian ancestries in the distribution of glaucoma-associated variants",
+        "date": "2026/10",
+        "journal": "XXV Convención Nacional de la Asociación de Sociedades Científicas de Estudiantes de Medicina de Colombia - Urgencias para el Médico General",
+        "type": "conference-presentation",
+        "url": "https://doi.org/10.13140/rg.2.2.16268.48001",
+        "putCode": 236025013
+      },
+      {
+        "title": "The Cancer Research Atlas",
+        "date": "2026/10",
+        "journal": "XXV Convención Nacional de la Asociación de Sociedades Científicas de Estudiantes de Medicina de Colombia - Urgencias para el Médico General",
+        "type": "conference-presentation",
+        "url": "https://doi.org/10.13140/rg.2.2.36505.99685",
+        "putCode": 236025473
+      },
+      {
+        "title": "Single nucleotide polymorphisms associated with breast cancer in ancestrally diverse Colombian populations: an in silico study",
+        "date": "2026/10",
+        "journal": "",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.33045.69600",
+        "putCode": 236025771
+      },
+      {
+        "title": "GAP2POP as a complementary hierarchical framework for aligning knowledge gaps, health priorities, evidence generation, and population influence-impact",
+        "date": "2026/09",
+        "journal": "F1000Research",
+        "type": "journal-article",
+        "url": "http://dx.doi.org/10.12688/f1000research.190215.1",
+        "putCode": 236025151
+      },
       {
         "title": "Advanced photoacoustic imaging of the glymphatic system: The challenge of clinical translation",
         "date": "2026/09",
@@ -1852,30 +1892,6 @@
         "type": "journal-article",
         "url": "https://doi.org/10.22379/anc.2189",
         "putCode": 226256741
-      },
-      {
-        "title": "Carta a los autores de MEDICINA",
-        "date": "2026/08",
-        "journal": "Medicina",
-        "type": "journal-article",
-        "url": "https://doi.org/10.56050/revmedcol-2026-118",
-        "putCode": 223055031
-      },
-      {
-        "title": "SITUACIÓN ACTUAL DE LA SALUD EN COLOMBIA: DEL ANÁLISIS A LAS SOLUCIONES URGENTES Y DE LARGO PLAZO Memorias y Recomendaciones desde la Academia Nacional de Medicina (Noviembre 27 de 2025)",
-        "date": "2026/08",
-        "journal": "Medicina",
-        "type": "journal-article",
-        "url": "https://doi.org/10.56050/revmedcol-2026-119",
-        "putCode": 223064226
-      },
-      {
-        "title": "VISIÓN DE PROSPECTIVA DEL SISTEMA DE SALUD DE COLOMBIA",
-        "date": "2026/08",
-        "journal": "Medicina",
-        "type": "journal-article",
-        "url": "https://doi.org/10.56050/revmedcol-2026-120",
-        "putCode": 223064225
       },
       {
         "title": "Estimating scientific coherence using population-level indicators and research production data: a longitudinal analytical proof-of-concept study",
@@ -1910,6 +1926,14 @@
         "putCode": 216663790
       },
       {
+        "title": "Genetic risk of gestational diabetes: Does ancestry play a role in Colombia?",
+        "date": "2026/04",
+        "journal": "XI Curso Internacional de Endocrinología, Diabetes y Metabolismo - ENDIMET 2026",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.23698.00963",
+        "putCode": 236025939
+      },
+      {
         "title": "Different ancestries may have distinct diabetes risk profiles in Colombia",
         "date": "2026/04",
         "journal": "XI Curso Internacional de Endocrinología, Diabetes y Metabolismo - ENDIMET 2026",
@@ -1926,14 +1950,6 @@
         "putCode": 216620383
       },
       {
-        "title": "Evaluating the impact of ancestry in Colombian populations on the pharmacogenomic profile of arterial hypertension",
-        "date": "2026/04",
-        "journal": "XI Curso Internacional de Endocrinología, Diabetes y Metabolismo - ENDIMET 2026",
-        "type": "conference-poster",
-        "url": "https://doi.org/10.13140/RG.2.2.15774.70726",
-        "putCode": 213612635
-      },
-      {
         "title": "Genetic risk profile of sarcopenia in Colombia, stratified by ancestry",
         "date": "2026/04",
         "journal": "XI Curso Internacional de Endocrinología, Diabetes y Metabolismo - ENDIMET 2026",
@@ -1948,14 +1964,6 @@
         "type": "journal-article",
         "url": "https://doi.org/10.1371/journal.pone.0340153",
         "putCode": 208271678
-      },
-      {
-        "title": "Association of Dietary Patterns and Physical Activity with Excess Body Weight, Atherogenic Markers and Cardiovascular Risk Factors in Adults from Cartagena, Colombia",
-        "date": "2026/02",
-        "journal": "International Journal of Nutrition Sciences",
-        "type": "journal-article",
-        "url": "https://civilica.com/doc/2615297",
-        "putCode": 216664294
       },
       {
         "title": "Association of Dietary Patterns and Physical Activity with Excess Body Weight, Atherogenic Markers and Cardiovascular Risk Factors in Adults from Cartagena, Colombia",
