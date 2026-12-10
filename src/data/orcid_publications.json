@@ -1838,13 +1838,69 @@
   "david": {
     "counts": {
       "journal-article": 22,
-      "conference-poster": 34,
+      "conference-poster": 41,
       "conference-paper": 0,
       "conference-presentation": 17,
       "lecture-speech": 0,
       "book-chapter": 1
     },
     "works": [
+      {
+        "title": "Ancestral Differentiation in the Genetic Risk of Hypertension: A Comparative Population Analysis in Colombia",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.27992.94725",
+        "putCode": 236193213
+      },
+      {
+        "title": "Ancestral Stratification of Genetic Risk in Polyendocrine Metabolic Ovarian Syndrome: Genomic Divergence in Afro-Colombian Populations",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.30155.63526",
+        "putCode": 236193365
+      },
+      {
+        "title": "Ancestry and Predisposition to Sarcopenia in Colombia: Genomic Singularity of San Basilio de Palenque",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.10180.26242",
+        "putCode": 236255009
+      },
+      {
+        "title": "Genetic Divergence in Diabetes Risk: A Comparative Analysis of Predominantly African and European Populations in Colombia",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.29998.34886",
+        "putCode": 236254883
+      },
+      {
+        "title": "Genomic Architecture of Type 2 Diabetes Mellitus: Ancestral Divergence and the Genetic Isolation of San Basilio de Palenque",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.26800.19208",
+        "putCode": 236193619
+      },
+      {
+        "title": "Genomic Heterogeneity in Osteoporosis Predisposition: An Ancestry-Stratified Analysis in Colombian Populations",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.11700.69769",
+        "putCode": 236194018
+      },
+      {
+        "title": "Pharmacogenomic Divergence in Arterial Hypertension: Implications of Colombian Ancestral Diversity for Therapeutic Response",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.33511.07844",
+        "putCode": 236193735
+      },
       {
         "title": "A meta-science framework to strengthen implementation science in LMICs: linking research agendas, health priorities, and policy action",
         "date": "2026/11",
