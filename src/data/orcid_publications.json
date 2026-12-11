@@ -2497,7 +2497,7 @@
   },
   "andy": {
     "counts": {
-      "journal-article": 7,
+      "journal-article": 8,
       "conference-poster": 11,
       "conference-paper": 0,
       "conference-presentation": 5,
@@ -2505,6 +2505,14 @@
       "book-chapter": 0
     },
     "works": [
+      {
+        "title": "Artificial Intelligence (Super Intelligence) at the Interface of Anatomy and Medical Education: A Bibliometric and Science‐Mapping Study of Global Trends, Collaboration Networks, and Thematic Structure",
+        "date": "2026/12",
+        "journal": "Clinical Anatomy",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1002/ca.70266",
+        "putCode": 236362985
+      },
       {
         "title": "GAP2POP as a complementary hierarchical framework for aligning knowledge gaps, health priorities, evidence generation, and population influence-impact [version 1; peer review: awaiting peer review]",
         "date": "2026/09",
