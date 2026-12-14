@@ -1838,7 +1838,7 @@
   "david": {
     "counts": {
       "journal-article": 22,
-      "conference-poster": 41,
+      "conference-poster": 44,
       "conference-paper": 0,
       "conference-presentation": 17,
       "lecture-speech": 0,
@@ -1878,6 +1878,14 @@
         "putCode": 236254883
       },
       {
+        "title": "Genetic architecture of gestational diabetes in Colombia: Allelic contrasts between Afro-descendant and European populations",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.20461.22243",
+        "putCode": 236577748
+      },
+      {
         "title": "Genomic Architecture of Type 2 Diabetes Mellitus: Ancestral Divergence and the Genetic Isolation of San Basilio de Palenque",
         "date": "2026/11",
         "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
@@ -1892,6 +1900,22 @@
         "type": "conference-poster",
         "url": "https://doi.org/10.13140/rg.2.2.11700.69769",
         "putCode": 236194018
+      },
+      {
+        "title": "Genomic architecture of autoimmune thyroid diseases: The impact of ancestral isolation in Afro-Colombian populations",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.12072.61449",
+        "putCode": 236577820
+      },
+      {
+        "title": "Genomic variability of major depressive disorder in Colombian populations: An in silico study based on the GWAS Catalog",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.13750.33608",
+        "putCode": 236577421
       },
       {
         "title": "Pharmacogenomic Divergence in Arterial Hypertension: Implications of Colombian Ancestral Diversity for Therapeutic Response",
