@@ -1838,7 +1838,7 @@
   "david": {
     "counts": {
       "journal-article": 22,
-      "conference-poster": 44,
+      "conference-poster": 47,
       "conference-paper": 0,
       "conference-presentation": 17,
       "lecture-speech": 0,
@@ -1846,12 +1846,28 @@
     },
     "works": [
       {
+        "title": "Allelic Divergence in Chemotherapy Response Genes for Colorectal Cancer: The Distinct Profile of San Basilio de Palenque",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.36510.98888",
+        "putCode": 237028031
+      },
+      {
         "title": "Ancestral Differentiation in the Genetic Risk of Hypertension: A Comparative Population Analysis in Colombia",
         "date": "2026/11",
         "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
         "type": "conference-poster",
         "url": "https://doi.org/10.13140/rg.2.2.27992.94725",
         "putCode": 236193213
+      },
+      {
+        "title": "Ancestral Disparities in Breast Cancer Pharmacogenetics: Divergence Between Colombian Populations of African and European Descent",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.23718.36169",
+        "putCode": 237028163
       },
       {
         "title": "Ancestral Stratification of Genetic Risk in Polyendocrine Metabolic Ovarian Syndrome: Genomic Divergence in Afro-Colombian Populations",
@@ -1916,6 +1932,14 @@
         "type": "conference-poster",
         "url": "https://doi.org/10.13140/rg.2.2.13750.33608",
         "putCode": 236577421
+      },
+      {
+        "title": "Impact of Ancestral Diversity on Lung Cancer Susceptibility: Genomic Divergence in Colombian Populations",
+        "date": "2026/11",
+        "journal": "VIII Congreso Latinoamericano de Genética Médica y Medicina Genómica",
+        "type": "conference-poster",
+        "url": "https://doi.org/10.13140/rg.2.2.23089.21605",
+        "putCode": 237027542
       },
       {
         "title": "Pharmacogenomic Divergence in Arterial Hypertension: Implications of Colombian Ancestral Diversity for Therapeutic Response",
