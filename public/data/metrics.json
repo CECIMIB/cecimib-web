@@ -1,17 +1,17 @@
 {
   "ivan": {
-    "works_count": 478,
-    "cited_by_count": 3024,
+    "works_count": 479,
+    "cited_by_count": 3048,
     "h_index": 28
   },
   "david": {
     "works_count": 27,
-    "cited_by_count": 237,
+    "cited_by_count": 242,
     "h_index": 7
   },
   "andy": {
-    "works_count": 10,
-    "cited_by_count": 13,
+    "works_count": 11,
+    "cited_by_count": 15,
     "h_index": 2
   }
 }
