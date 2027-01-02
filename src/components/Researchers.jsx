@@ -102,7 +102,7 @@ const Researchers = () => {
       id: 'david',
       name: "David A. Hernandez-Paez",
       email: "david@cecimib.com",
-      photo: `${import.meta.env.BASE_URL}researchers/david-hernandez-paez.jpeg`,
+      photo: `${import.meta.env.BASE_URL}researchers/david-hernandez-paez.webp`,
       links: {
         linkedin: "https://www.linkedin.com/in/david-a-hernandez-paez-463a24273/",
         orcid: "https://orcid.org/0000-0002-6742-3185",
@@ -114,7 +114,7 @@ const Researchers = () => {
       id: 'ivan',
       name: "Ivan David Lozada-Martinez",
       email: "ivan@cecimib.com",
-      photo: `${import.meta.env.BASE_URL}researchers/ivan-lozada-martinez.png`,
+      photo: `${import.meta.env.BASE_URL}researchers/ivan-lozada-martinez.webp`,
       links: {
         linkedin: "https://www.linkedin.com/in/ivan-david-lozada-martinez/?originalSubdomain=co",
         orcid: "https://orcid.org/0000-0002-1960-7334",
@@ -126,7 +126,7 @@ const Researchers = () => {
       id: 'andy',
       name: "Andy A. Acosta-Monterrosa",
       email: "andy@cecimib.com",
-      photo: `${import.meta.env.BASE_URL}researchers/andy-acosta-monterrosa.jpeg`,
+      photo: `${import.meta.env.BASE_URL}researchers/andy-acosta-monterrosa.webp`,
       links: {
         linkedin: "https://www.linkedin.com/in/andy-a-acosta-monterrosa-08a7b2353/",
         orcid: "https://orcid.org/0000-0002-6860-1043",
@@ -152,7 +152,7 @@ const Researchers = () => {
           {researchers.map((researcher, index) => (
             <div key={index} className="researcher-card">
               <Link to={`/researcher/${researcher.id}`} className="image-wrapper" style={{ display: 'block' }}>
-                <img src={researcher.photo} alt={researcher.name} style={{ cursor: 'pointer' }} />
+                <img src={researcher.photo} alt={researcher.name} loading="lazy" decoding="async" style={{ cursor: 'pointer' }} />
               </Link>
               <div className="researcher-info">
                 <h3>{researcher.name}</h3>

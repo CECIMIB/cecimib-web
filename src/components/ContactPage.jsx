@@ -24,9 +24,10 @@ const ContactPage = () => {
           <div className="contact-profile">
             <a href="#/researcher/ivan" className="contact-profile-link">
               <img 
-                src={`${import.meta.env.BASE_URL}researchers/ivan-lozada-martinez.png`} 
+                src={`${import.meta.env.BASE_URL}researchers/ivan-lozada-martinez.webp`} 
                 alt="Iván David Lozada Martínez" 
                 className="contact-profile-img"
+                decoding="async"
               />
               <h2>Iván David Lozada Martínez</h2>
             </a>

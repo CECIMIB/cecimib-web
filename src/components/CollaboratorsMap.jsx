@@ -1,8 +1,37 @@
-import React, { useState, useEffect, useRef } from 'react';
-import Globe from 'react-globe.gl';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { X, ChevronLeft, ChevronRight, Globe as GlobeIcon, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import ErrorBoundary from './ErrorBoundary';
 import './CollaboratorsMap.css';
+
+const Globe = lazy(() => import('react-globe.gl'));
+
+function supportsWebGL2() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return false;
+  }
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false });
+    if (!gl) return false;
+    const loseCtx = gl.getExtension('WEBGL_lose_context');
+    if (loseCtx) loseCtx.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function getRoleKey(role) {
+  if (role === 'Colaboradora') return 'colaboradora';
+  if (role === 'Colaborador Internacional') return 'colaborador_int';
+  if (role === 'Colaboradora Internacional') return 'colaboradora_int';
+  if (role === 'Médico en formación e Investigador Asociado') return 'medico_formacion';
+  if (role === 'Investigador Principal') return 'investigador_principal';
+  if (role === 'CEO y Fundador') return 'ceo_fundador';
+  if (role === 'Asistente de Investigación') return 'asistente_investigacion';
+  return 'colaborador';
+}
 
 // Countries with their coordinates for the map
 const countryNodes = {
@@ -81,7 +110,7 @@ const getOceanImage = () => {
 };
 
 const CollaboratorsMap = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const wrapperRef = useRef();
   const globeRef = useRef();
 
@@ -92,14 +121,21 @@ const CollaboratorsMap = () => {
     name: t(`countries.${node.id}`)
   }));
 
+  const [hasWebGL2] = useState(() => supportsWebGL2());
+  const [globeFailed, setGlobeFailed] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isGlobeLoaded, setIsGlobeLoaded] = useState(false);
   const [countries, setCountries] = useState({ features: [] });
   const [activeCountry, setActiveCountry] = useState(null);
+  const [fallbackCountry, setFallbackCountry] = useState('colombia');
   const [dimensions, setDimensions] = useState({ width: 800, height: 650 });
-  
+
+  const useFallbackView = !hasWebGL2 || globeFailed;
+
   // Intersection Observer para Lazy Loading (Optimización de rendimiento)
   useEffect(() => {
+    if (useFallbackView) return undefined;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -115,10 +151,12 @@ const CollaboratorsMap = () => {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [useFallbackView]);
   
   // Resize handling
   useEffect(() => {
+    if (useFallbackView) return undefined;
+
     const updateDimensions = () => {
       const container = document.getElementById('globe-container');
       if (container) {
@@ -132,71 +170,93 @@ const CollaboratorsMap = () => {
     updateDimensions();
     window.addEventListener('resize', updateDimensions);
     return () => window.removeEventListener('resize', updateDimensions);
-  }, []);
+  }, [useFallbackView]);
 
-  // Fetch Polygons Data only when visible
+  // Fetch Polygons Data only when visible and WebGL2 is active
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && !useFallbackView) {
       fetch('https://raw.githubusercontent.com/vasturiano/react-globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson')
         .then(res => res.json())
         .then(setCountries)
         .catch(err => console.error("Error cargando mapa:", err));
     }
-  }, [isVisible]);
+  }, [isVisible, useFallbackView]);
 
   // Configure 3D Globe styling and rotation
   useEffect(() => {
-    if (globeRef.current) {
+    if (useFallbackView || !isGlobeLoaded || !globeRef.current) return undefined;
+
+    try {
       // Auto-rotation config
-      globeRef.current.controls().autoRotate = true;
-      globeRef.current.controls().autoRotateSpeed = 0.5;
-      globeRef.current.controls().enableZoom = false;
+      const controls = globeRef.current.controls();
+      if (controls) {
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.5;
+        controls.enableZoom = false;
+      }
 
       // Set initial POV closer to Colombia but zoomed out enough to not clip the atmosphere
       globeRef.current.pointOfView({ lat: 10, lng: -60, altitude: 2.2 }, 1000);
-
-      // Force flat solid color on the globe by manipulating lights
-      const applyLighting = () => {
-        try {
-          const scene = globeRef.current.scene();
-          scene.children.forEach(child => {
-            // Eliminar luces direccionales para matar sombras y degradados
-            if (child.type === 'DirectionalLight' || child.type === 'PointLight') {
-              child.intensity = 0; 
-            } 
-            // Subir la luz ambiental para iluminar la textura y hacerla casi blanca
-            else if (child.type === 'AmbientLight') {
-              child.color.set('#ffffff');
-              child.intensity = 2.5;
-            }
-          });
-        } catch (e) {}
-      };
-
-      // Limitar la resolución interna de renderizado para máxima fluidez en pantallas retina/móviles
-      try {
-        const renderer = globeRef.current.renderer();
-        if (renderer) {
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        }
-      } catch (e) {}
-
-      applyLighting();
-      setTimeout(applyLighting, 100);
-      setTimeout(applyLighting, 1000);
+    } catch {
+      // Ignore if controls or camera are not ready yet
     }
-  }, [globeRef.current, countries]);
+
+    // Force flat solid color on the globe by manipulating lights
+    const applyLighting = () => {
+      try {
+        const scene = globeRef.current?.scene();
+        if (!scene) return;
+        scene.children.forEach(child => {
+          // Eliminar luces direccionales para matar sombras y degradados
+          if (child.type === 'DirectionalLight' || child.type === 'PointLight') {
+            child.intensity = 0; 
+          } 
+          // Subir la luz ambiental para iluminar la textura y hacerla casi blanca
+          else if (child.type === 'AmbientLight') {
+            child.color.set('#ffffff');
+            child.intensity = 2.5;
+          }
+        });
+      } catch {
+        // Ignore lighting setup errors
+      }
+    };
+
+    // Limitar la resolución interna de renderizado para máxima fluidez en pantallas retina/móviles
+    try {
+      const renderer = globeRef.current.renderer();
+      if (renderer) {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      }
+    } catch {
+      // Ignore renderer setup errors
+    }
+
+    applyLighting();
+    const timer1 = setTimeout(applyLighting, 100);
+    const timer2 = setTimeout(applyLighting, 1000);
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
+  }, [useFallbackView, isGlobeLoaded, countries]);
 
   const handleCountryClick = (countryId) => {
     setActiveCountry(countryId);
     if (globeRef.current) {
-      // Stop rotation when looking at cards
-      globeRef.current.controls().autoRotate = false;
-      
-      // Center camera to country
-      const node = countryNodes[countryId];
-      if (node) {
-        globeRef.current.pointOfView({ lat: node.coordinates[1], lng: node.coordinates[0], altitude: 1.5 }, 800);
+      try {
+        // Stop rotation when looking at cards
+        const controls = globeRef.current.controls();
+        if (controls) controls.autoRotate = false;
+        
+        // Center camera to country
+        const node = countryNodes[countryId];
+        if (node) {
+          globeRef.current.pointOfView({ lat: node.coordinates[1], lng: node.coordinates[0], altitude: 1.5 }, 800);
+        }
+      } catch {
+        // Ignore if globe instance is unavailable
       }
     }
   };
@@ -204,9 +264,14 @@ const CollaboratorsMap = () => {
   const closeCards = () => {
     setActiveCountry(null);
     if (globeRef.current) {
-      globeRef.current.controls().autoRotate = true;
-      // Volver a hacer zoom hacia afuera (el original)
-      globeRef.current.pointOfView({ lat: 10, lng: -60, altitude: 2.2 }, 1000);
+      try {
+        const controls = globeRef.current.controls();
+        if (controls) controls.autoRotate = true;
+        // Volver a hacer zoom hacia afuera (el original)
+        globeRef.current.pointOfView({ lat: 10, lng: -60, altitude: 2.2 }, 1000);
+      } catch {
+        // Ignore if globe instance is unavailable
+      }
     }
   };
 
@@ -217,55 +282,122 @@ const CollaboratorsMap = () => {
     }
   };
 
+  const renderNetworkFallback = () => {
+    const selectedId = fallbackCountry || 'colombia';
+    const selectedCollaborators = collaboratorsByCountry[selectedId] || [];
+
+    return (
+      <div className="network-fallback-panel" data-testid="collaborators-network-fallback">
+        <div className="network-fallback-header">
+          <div className="network-fallback-badge">
+            <GlobeIcon size={18} />
+            <span>{Object.keys(countryNodes).length} {i18n.language === 'es' ? 'Países' : 'Countries'}</span>
+          </div>
+          <h4>{t('map_investigators_in')} {t(`countries.${selectedId}`)}</h4>
+        </div>
+
+        <div className="network-fallback-countries" role="tablist" aria-label={t('collaborators.title')}>
+          {Object.values(countryNodes).map((node) => {
+            const count = collaboratorsByCountry[node.id]?.length || 0;
+            const isSelected = selectedId === node.id;
+            return (
+              <button
+                key={node.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                className={`fallback-country-pill ${isSelected ? 'active' : ''}`}
+                onClick={() => setFallbackCountry(node.id)}
+              >
+                <MapPin size={14} />
+                <span>{t(`countries.${node.id}`)}</span>
+                <span className="fallback-country-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="network-fallback-grid">
+          {selectedCollaborators.map((collab, index) => (
+            <div className="map-researcher-card fallback-card" key={`${selectedId}-${index}`}>
+              <h5 className="r-card-name">{collab.name}</h5>
+              <p className="r-card-role">{t(`roles.${getRoleKey(collab.role)}`)}</p>
+              <div className="r-card-divider"></div>
+              <p className="r-card-institution">{collab.institution}</p>
+              <a href={collab.orcid} target="_blank" rel="noopener noreferrer" className="r-card-orcid">
+                {t('map_orcid_profile')}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  if (useFallbackView) {
+    return (
+      <div className="network-map-wrapper network-map-fallback-wrapper" ref={wrapperRef}>
+        {renderNetworkFallback()}
+      </div>
+    );
+  }
+
   return (
     <div className="network-map-wrapper" ref={wrapperRef} style={{ minHeight: dimensions.height }}>
-      <div id="globe-container" className="network-map-container" style={{ opacity: isGlobeLoaded ? 1 : 0, transition: 'opacity 1.5s ease-in' }}>
-        {isVisible && typeof window !== 'undefined' && (
-          <Globe
-            ref={globeRef}
-            onGlobeReady={() => setIsGlobeLoaded(true)}
-            width={dimensions.width}
-            height={dimensions.height}
-            backgroundColor="rgba(0,0,0,0)"
-            showGlobe={true}
-            globeImageUrl={getOceanImage()}
-            showAtmosphere={true}
-            atmosphereColor="#cccccc"
-            atmosphereAltitude={0.15}
-            
-            // Polygon styling for countries (continents)
-            polygonsData={countries.features}
-            polygonAltitude={0.01}
-            polygonCapColor={() => '#9ca3af'} // Gris un poco más oscuro
-            polygonSideColor={() => 'rgba(156, 163, 175, 0.2)'}
-            polygonStrokeColor={() => '#6b7280'}
+      <ErrorBoundary
+        onError={() => setGlobeFailed(true)}
+        fallback={renderNetworkFallback()}
+      >
+        <div id="globe-container" className="network-map-container" style={{ opacity: isGlobeLoaded ? 1 : 0, transition: 'opacity 1.5s ease-in' }}>
+          {isVisible && typeof window !== 'undefined' && (
+            <Suspense fallback={<div className="globe-loading-placeholder" style={{ height: dimensions.height }} />}>
+              <Globe
+                ref={globeRef}
+                onGlobeReady={() => setIsGlobeLoaded(true)}
+                width={dimensions.width}
+                height={dimensions.height}
+                backgroundColor="rgba(0,0,0,0)"
+                showGlobe={true}
+                globeImageUrl={getOceanImage()}
+                showAtmosphere={true}
+                atmosphereColor="#cccccc"
+                atmosphereAltitude={0.15}
+                
+                // Polygon styling for countries (continents)
+                polygonsData={countries.features}
+                polygonAltitude={0.01}
+                polygonCapColor={() => '#9ca3af'} // Gris un poco más oscuro
+                polygonSideColor={() => 'rgba(156, 163, 175, 0.2)'}
+                polygonStrokeColor={() => '#6b7280'}
 
-            // Networking arcs
-            arcsData={arcsData}
-            arcColor={'color'}
-            arcDashLength={0.4}
-            arcDashGap={0.2}
-            arcDashAnimateTime={2000}
-            arcAltitudeAutoScale={0.3}
+                // Networking arcs
+                arcsData={arcsData}
+                arcColor={'color'}
+                arcDashLength={0.4}
+                arcDashGap={0.2}
+                arcDashAnimateTime={2000}
+                arcAltitudeAutoScale={0.3}
 
-            // Interactive Markers (HTML)
-            htmlElementsData={markersData}
-            htmlElement={d => {
-              const el = document.createElement('div');
-              el.innerHTML = `
-                <div class="network-node-3d">
-                  <div class="node-circle-3d"></div>
-                  <div class="node-pulse-3d"></div>
-                  <div class="node-label-3d">${d.name}</div>
-                </div>
-              `;
-              el.style.cursor = 'pointer';
-              el.onclick = () => handleCountryClick(d.id);
-              return el;
-            }}
-          />
-        )}
-      </div>
+                // Interactive Markers (HTML)
+                htmlElementsData={markersData}
+                htmlElement={d => {
+                  const el = document.createElement('div');
+                  el.innerHTML = `
+                    <div class="network-node-3d">
+                      <div class="node-circle-3d"></div>
+                      <div class="node-pulse-3d"></div>
+                      <div class="node-label-3d">${d.name}</div>
+                    </div>
+                  `;
+                  el.style.cursor = 'pointer';
+                  el.onclick = () => handleCountryClick(d.id);
+                  return el;
+                }}
+              />
+            </Suspense>
+          )}
+        </div>
+      </ErrorBoundary>
 
       {/* Overlay Horizontal Cards */}
       {activeCountry && (
@@ -285,29 +417,17 @@ const CollaboratorsMap = () => {
             )}
             
             <div className="cards-scroll-container" id="cards-scroll-container">
-              {collaboratorsByCountry[activeCountry].map((collab, index) => {
-                // Determine the role translation key based on the hardcoded Spanish role text
-                let roleKey = 'colaborador';
-                if (collab.role === 'Colaboradora') roleKey = 'colaboradora';
-                if (collab.role === 'Colaborador Internacional') roleKey = 'colaborador_int';
-                if (collab.role === 'Colaboradora Internacional') roleKey = 'colaboradora_int';
-                if (collab.role === 'Médico en formación e Investigador Asociado') roleKey = 'medico_formacion';
-                if (collab.role === 'Investigador Principal') roleKey = 'investigador_principal';
-                if (collab.role === 'CEO y Fundador') roleKey = 'ceo_fundador';
-                if (collab.role === 'Asistente de Investigación') roleKey = 'asistente_investigacion';
-                
-                return (
-                  <div className="map-researcher-card" key={index}>
-                    <h5 className="r-card-name">{collab.name}</h5>
-                    <p className="r-card-role">{t(`roles.${roleKey}`)}</p>
-                    <div className="r-card-divider"></div>
-                    <p className="r-card-institution">{collab.institution}</p>
-                    <a href={collab.orcid} target="_blank" rel="noopener noreferrer" className="r-card-orcid">
-                      {t('map_orcid_profile')}
-                    </a>
-                  </div>
-                );
-              })}
+              {collaboratorsByCountry[activeCountry].map((collab, index) => (
+                <div className="map-researcher-card" key={index}>
+                  <h5 className="r-card-name">{collab.name}</h5>
+                  <p className="r-card-role">{t(`roles.${getRoleKey(collab.role)}`)}</p>
+                  <div className="r-card-divider"></div>
+                  <p className="r-card-institution">{collab.institution}</p>
+                  <a href={collab.orcid} target="_blank" rel="noopener noreferrer" className="r-card-orcid">
+                    {t('map_orcid_profile')}
+                  </a>
+                </div>
+              ))}
             </div>
 
             {collaboratorsByCountry[activeCountry].length > 1 && (

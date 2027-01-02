@@ -13,7 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 // based on the IDs used in Researchers.jsx.
 const researchersMap = {
     'ivan': {
-        photo: `${import.meta.env.BASE_URL}researchers/ivan-lozada-martinez.png`,
+        photo: `${import.meta.env.BASE_URL}researchers/ivan-lozada-martinez.webp`,
         links: {
             linkedin: "https://www.linkedin.com/in/ivan-david-lozada-martinez/?originalSubdomain=co",
             orcid: "https://orcid.org/0000-0002-1960-7334",
@@ -22,7 +22,7 @@ const researchersMap = {
         }
     },
     'david': {
-        photo: `${import.meta.env.BASE_URL}researchers/david-hernandez-paez.jpeg`,
+        photo: `${import.meta.env.BASE_URL}researchers/david-hernandez-paez.webp`,
         links: {
             linkedin: "https://www.linkedin.com/in/david-a-hernandez-paez-463a24273/",
             orcid: "https://orcid.org/0000-0002-6742-3185",
@@ -31,7 +31,7 @@ const researchersMap = {
         }
     },
     'andy': {
-        photo: `${import.meta.env.BASE_URL}researchers/andy-acosta-monterrosa.jpeg`,
+        photo: `${import.meta.env.BASE_URL}researchers/andy-acosta-monterrosa.webp`,
         links: {
             linkedin: "https://www.linkedin.com/in/andy-a-acosta-monterrosa-08a7b2353/",
             orcid: "https://orcid.org/0000-0002-6860-1043",
@@ -155,7 +155,7 @@ const ResearcherDetails = () => {
                                     whileTap={{ scale: 0.95 }}
                                     className="nav-avatar-wrapper"
                                 >
-                                    <img src={data.photo} alt={researcherId} />
+                                    <img src={data.photo} alt={researcherId} decoding="async" />
                                 </motion.div>
                             </Link>
                         ))}
@@ -166,7 +166,7 @@ const ResearcherDetails = () => {
                     {/* Sidebar / Profile Card */}
                     <div className="profile-sidebar">
                         <div className="image-wrapper-large">
-                            <img src={researcher.photo} alt={id} />
+                            <img src={researcher.photo} alt={id} decoding="async" />
                         </div>
 
                         <div className="profile-info">

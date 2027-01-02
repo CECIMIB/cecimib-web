@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -13,7 +13,6 @@ import ResearchGroup from './components/ResearchGroup';
 import News from './components/News';
 import Courses from './components/Courses';
 import CourseDetails from './components/CourseDetails';
-import ResearcherDetails from './components/ResearcherDetails';
 import Repositories from './components/Repositories';
 import NewsDetails from './components/NewsDetails';
 import AllNews from './components/AllNews';
@@ -21,7 +20,10 @@ import Articles from './components/Articles';
 import TermsOfUse from './components/TermsOfUse';
 import OpenScience from './components/OpenScience';
 import ContactPage from './components/ContactPage';
+import ErrorBoundary from './components/ErrorBoundary';
 import './App.css';
+
+const ResearcherDetails = lazy(() => import('./components/ResearcherDetails'));
 
 const Home = () => {
   const location = useLocation();
@@ -70,31 +72,40 @@ const Home = () => {
 
 function App() {
   return (
-    <Router>
-      <div className="App">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Home />} />
-          <Route path="/about" element={<Home />} />
-          <Route path="/researchers" element={<Home />} />
-          <Route path="/repositories" element={<Home />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/group" element={<Home />} />
-          <Route path="/collaborators" element={<Home />} />
-          <Route path="/courses" element={<Home />} />
-          <Route path="/publications" element={<News />} />
-          <Route path="/all-news" element={<AllNews />} />
-          <Route path="/articles" element={<Articles />} />
-          <Route path="/news/:id" element={<NewsDetails />} />
-          <Route path="/course-details" element={<CourseDetails />} />
-          <Route path="/researcher/:id" element={<ResearcherDetails />} />
-          <Route path="/terminos" element={<TermsOfUse />} />
-          <Route path="/licencias" element={<OpenScience />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <div className="App">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Home />} />
+            <Route path="/about" element={<Home />} />
+            <Route path="/researchers" element={<Home />} />
+            <Route path="/repositories" element={<Home />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/group" element={<Home />} />
+            <Route path="/collaborators" element={<Home />} />
+            <Route path="/courses" element={<Home />} />
+            <Route path="/publications" element={<News />} />
+            <Route path="/all-news" element={<AllNews />} />
+            <Route path="/articles" element={<Articles />} />
+            <Route path="/news/:id" element={<NewsDetails />} />
+            <Route path="/course-details" element={<CourseDetails />} />
+            <Route
+              path="/researcher/:id"
+              element={
+                <Suspense fallback={<div className="container section" style={{ minHeight: '60vh' }} />}>
+                  <ResearcherDetails />
+                </Suspense>
+              }
+            />
+            <Route path="/terminos" element={<TermsOfUse />} />
+            <Route path="/licencias" element={<OpenScience />} />
+          </Routes>
+          <Footer />
+        </div>
+      </Router>
+    </ErrorBoundary>
   );
 }
 
